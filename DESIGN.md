@@ -19,39 +19,35 @@ Diagrams are written in Mermaid, which GitHub renders automatically.
 
 ## 2. Data structures
 
-```mermaid
-flowchart LR
-    subgraph T["hash_t hash_table[27]"]
-        direction TB
-        i0["[0]  a"]
-        i7["[7]  h"]
-        i26["[26] other"]
-    end
-    i7 --> M1
-    subgraph M1["mainnode_t"]
-        direction TB
-        m1a["file_count = 2"]
-        m1b["word = hello"]
-    end
-    M1 -->|sublink| S1
-    subgraph S1["subnode_t"]
-        direction TB
-        s1a["word_count = 3"]
-        s1b["file = file1.txt"]
-    end
-    S1 -->|link| S2
-    subgraph S2["subnode_t"]
-        direction TB
-        s2a["word_count = 1"]
-        s2b["file = file2.txt"]
-    end
-    M1 -->|link| M2
-    subgraph M2["mainnode_t"]
-        direction TB
-        m2a["file_count = 1"]
-        m2b["word = hey"]
-    end
+```text
+hash_table[27]  mainnode_t  (chained horizontally through link)
++------+
+| [0]  |---> NULL
++------+     +------------+-------+------+---------+       +------------+-------+------+---------+
+| ...  |     | file_count | word  | link | sublink |       | file_count | word  | link | sublink |
++------+     +------------+-------+------+---------+       +------------+-------+------+---------+
+| [7]  |---->|     2      | hello |  *   |    *    |------>|     1      | how   | NULL |    *    |
++------+     +------------+-------+------+---------+       +------------+-------+------+---------+
+| ...  |                                      |                                             |
++------+                                      v                                             v
+| [26] |---> NULL           +------------+-----------+------+             +------------+-----------+------+
++------+                    | word_count | file      | link |             | word_count | file      | link |
+                            +------------+-----------+------+             +------------+-----------+------+
+                            |     2      | file1.txt |  *   |             |     1      | file1.txt | NULL |
+                            +------------+-----------+------+             +------------+-----------+------+
+                                                        |
+                                                        v
+                            +------------+-----------+------+
+                            | word_count | file      | link |
+                            +------------+-----------+------+
+                            |     2      | file2.txt | NULL |
+                            +------------+-----------+------+
 ```
+
+- **`hash_table`** – a vertical array of 27 `hash_t` entries; each entry only holds `link`, the head of that bucket's word list (or `NULL`).
+- **`mainnode_t`** – one per distinct word, laid out horizontally. Members: `file_count`, `word`, `link` (next word in the same bucket), `sublink` (first file of this word).
+- **`subnode_t`** – hangs vertically below its `mainnode_t`, one per file containing the word. Members: `word_count`, `file`, `link` (next file for the same word).
+- The example above shows bucket `[7]` (words starting with `h`): `hello` is in 2 files (2 times each), `how` is in 1 file.
 
 | Structure | Fields | Purpose |
 |---|---|---|
