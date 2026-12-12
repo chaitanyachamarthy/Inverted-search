@@ -19,30 +19,7 @@ Diagrams are written in Mermaid, which GitHub renders automatically.
 
 ## 2. Data structures
 
-```text
-hash_table[27]  mainnode_t  (chained horizontally through link)
-+------+
-| [0]  |---> NULL
-+------+     +------------+-------+------+---------+       +------------+-------+------+---------+
-| ...  |     | file_count | word  | link | sublink |       | file_count | word  | link | sublink |
-+------+     +------------+-------+------+---------+       +------------+-------+------+---------+
-| [7]  |---->|     2      | hello |  *   |    *    |------>|     1      | how   | NULL |    *    |
-+------+     +------------+-------+------+---------+       +------------+-------+------+---------+
-| ...  |                                      |                                             |
-+------+                                      v                                             v
-| [26] |---> NULL           +------------+-----------+------+             +------------+-----------+------+
-+------+                    | word_count | file      | link |             | word_count | file      | link |
-                            +------------+-----------+------+             +------------+-----------+------+
-                            |     2      | file1.txt |  *   |             |     1      | file1.txt | NULL |
-                            +------------+-----------+------+             +------------+-----------+------+
-                                                        |
-                                                        v
-                            +------------+-----------+------+
-                            | word_count | file      | link |
-                            +------------+-----------+------+
-                            |     2      | file2.txt | NULL |
-                            +------------+-----------+------+
-```
+![Data structures: hash array, mainnode_t chain and subnode_t lists](images/data_structure.svg)
 
 - **`hash_table`** – a vertical array of 27 `hash_t` entries; each entry only holds `link`, the head of that bucket's word list (or `NULL`).
 - **`mainnode_t`** – one per distinct word, laid out horizontally. Members: `file_count`, `word`, `link` (next word in the same bucket), `sublink` (first file of this word).

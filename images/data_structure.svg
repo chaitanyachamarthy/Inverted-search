@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 440" width="1180" height="440" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="440" fill="#ffffff"/>
+
+  <!-- titles -->
+  <text x="30" y="28" font-size="15" font-weight="bold" fill="#222">hash_table[27]</text>
+  <text x="190" y="108" font-size="13" font-weight="bold" fill="#8a6500">mainnode_t</text>
+  <text x="430" y="244" font-size="13" font-weight="bold" fill="#1f6b2c" text-anchor="end">subnode_t</text>
+
+  <!-- hash array (vertical) -->
+  <g stroke="#4a6fa5" stroke-width="1.5" fill="#e8f0fe">
+    <rect x="30" y="40"  width="100" height="40"/>
+    <rect x="30" y="80"  width="100" height="40"/>
+    <rect x="30" y="120" width="100" height="40"/>
+    <rect x="30" y="160" width="100" height="40"/>
+    <rect x="30" y="200" width="100" height="40"/>
+  </g>
+  <g font-size="15" fill="#222" text-anchor="middle">
+    <text x="80" y="65">[0]</text>
+    <text x="80" y="105">...</text>
+    <text x="80" y="145" font-weight="bold">[7]</text>
+    <text x="80" y="185">...</text>
+    <text x="80" y="225">[26]</text>
+  </g>
+  <g stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#arr)">
+    <line x1="130" y1="60"  x2="175" y2="60"/>
+    <line x1="130" y1="140" x2="188" y2="140"/>
+    <line x1="130" y1="220" x2="175" y2="220"/>
+  </g>
+  <g font-size="13" fill="#555">
+    <text x="182" y="65">NULL</text>
+    <text x="182" y="225">NULL</text>
+  </g>
+
+  <!-- mainnode 1: hello -->
+  <g stroke="#b8860b" stroke-width="1.5" fill="#fff4d6">
+    <rect x="190" y="115" width="100" height="50"/>
+    <rect x="290" y="115" width="90"  height="50"/>
+    <rect x="380" y="115" width="70"  height="50"/>
+    <rect x="450" y="115" width="80"  height="50"/>
+  </g>
+  <!-- mainnode 2: how -->
+  <g stroke="#b8860b" stroke-width="1.5" fill="#fff4d6">
+    <rect x="610" y="115" width="100" height="50"/>
+    <rect x="710" y="115" width="90"  height="50"/>
+    <rect x="800" y="115" width="70"  height="50"/>
+    <rect x="870" y="115" width="80"  height="50"/>
+  </g>
+  <g font-size="11" fill="#666" text-anchor="middle">
+    <text x="240" y="130">file_count</text><text x="335" y="130">word</text><text x="415" y="130">link</text><text x="490" y="130">sublink</text>
+    <text x="660" y="130">file_count</text><text x="755" y="130">word</text><text x="835" y="130">link</text><text x="910" y="130">sublink</text>
+  </g>
+  <g font-size="15" fill="#222" text-anchor="middle">
+    <text x="240" y="154">2</text><text x="335" y="154">hello</text>
+    <text x="660" y="154">1</text><text x="755" y="154">how</text><text x="835" y="154" font-size="13">NULL</text>
+  </g>
+  <g fill="#333">
+    <circle cx="415" cy="148" r="4"/>
+    <circle cx="490" cy="148" r="4"/>
+    <circle cx="910" cy="148" r="4"/>
+  </g>
+
+  <!-- link: hello -> how (routed above the node) -->
+  <polyline points="415,148 415,92 585,92 585,140 608,140" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- sublink arrows (vertical) -->
+  <line x1="490" y1="148" x2="490" y2="213" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="910" y1="148" x2="910" y2="213" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- subnodes under hello -->
+  <g stroke="#2e7d32" stroke-width="1.5" fill="#e6f4ea">
+    <rect x="440" y="215" width="100" height="50"/>
+    <rect x="540" y="215" width="120" height="50"/>
+    <rect x="660" y="215" width="70"  height="50"/>
+    <rect x="440" y="305" width="100" height="50"/>
+    <rect x="540" y="305" width="120" height="50"/>
+    <rect x="660" y="305" width="70"  height="50"/>
+    <!-- subnode under how -->
+    <rect x="860"  y="215" width="100" height="50"/>
+    <rect x="960"  y="215" width="120" height="50"/>
+    <rect x="1080" y="215" width="70"  height="50"/>
+  </g>
+  <g font-size="11" fill="#666" text-anchor="middle">
+    <text x="490" y="230">word_count</text><text x="600" y="230">file</text><text x="695" y="230">link</text>
+    <text x="490" y="320">word_count</text><text x="600" y="320">file</text><text x="695" y="320">link</text>
+    <text x="910" y="230">word_count</text><text x="1020" y="230">file</text><text x="1115" y="230">link</text>
+  </g>
+  <g font-size="15" fill="#222" text-anchor="middle">
+    <text x="490" y="254">2</text><text x="600" y="254">file1.txt</text>
+    <text x="490" y="344">2</text><text x="600" y="344">file2.txt</text><text x="695" y="344" font-size="13">NULL</text>
+    <text x="910" y="254">1</text><text x="1020" y="254">file1.txt</text><text x="1115" y="254" font-size="13">NULL</text>
+  </g>
+  <circle cx="695" cy="248" r="4" fill="#333"/>
+  <!-- link: file1 -> file2 -->
+  <polyline points="695,248 695,285 490,285 490,303" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- legend -->
+  <g font-size="13" fill="#333">
+    <rect x="30" y="395" width="18" height="18" fill="#e8f0fe" stroke="#4a6fa5" stroke-width="1.5"/>
+    <text x="56" y="409">hash_t (array of 27)</text>
+    <rect x="230" y="395" width="18" height="18" fill="#fff4d6" stroke="#b8860b" stroke-width="1.5"/>
+    <text x="256" y="409">mainnode_t {file_count, word, link, sublink}</text>
+    <rect x="560" y="395" width="18" height="18" fill="#e6f4ea" stroke="#2e7d32" stroke-width="1.5"/>
+    <text x="586" y="409">subnode_t {word_count, file, link}</text>
+  </g>
+</svg>
