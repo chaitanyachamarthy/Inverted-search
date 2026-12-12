@@ -1,0 +1,5 @@
+hello i am fine thank you
+i am building an inverted search project
+the project uses a hash table and linked lists
+hello again from file two
+c makes data structures fun

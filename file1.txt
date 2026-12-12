@@ -1,0 +1,5 @@
+hello how are you
+i am learning c programming
+c is a powerful language
+hello world from file one
+pointers and linked lists make c interesting
